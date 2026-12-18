@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sync_catalog as sc  # noqa: E402
-import sync_zone as sz  # noqa: E402
 
 
 class CatalogLogicTest(unittest.TestCase):
@@ -69,39 +68,6 @@ class CatalogLogicTest(unittest.TestCase):
         self.assertTrue(sc.github_user_like("nobody-r"))
         self.assertFalse(sc.github_user_like("某位作者"))
         self.assertFalse(sc.github_user_like("a/b"))
-
-
-class ZoneLogicTest(unittest.TestCase):
-    def test_project_dir_name(self):
-        self.assertEqual(sz.project_dir_name("wdaaaa/aurora-noel"), "wdaaaa__aurora-noel")
-
-    def test_safe_extract_strips_top_level_and_blocks_traversal(self):
-        import io
-        import tarfile
-
-        buf = io.BytesIO()
-        with tarfile.open(fileobj=buf, mode="w:gz") as tf:
-            for name, data in [
-                ("repo-sha/index.html", b"<h1>ok</h1>"),
-                ("repo-sha/assets/app.js", b"console.log(1)"),
-                ("repo-sha/../evil.txt", b"nope"),
-            ]:
-                info = tarfile.TarInfo(name=name)
-                info.size = len(data)
-                tf.addfile(info, io.BytesIO(data))
-        dest = Path(self._tmp()) / "out"
-        dest.mkdir(parents=True)
-        count = sz.safe_extract_tarball(buf.getvalue(), dest)
-        self.assertEqual(count, 2)
-        self.assertTrue((dest / "index.html").is_file())
-        self.assertTrue((dest / "assets" / "app.js").is_file())
-        self.assertFalse((dest.parent / "evil.txt").exists())
-
-    def _tmp(self):
-        import tempfile
-        d = tempfile.mkdtemp()
-        self.addCleanup(__import__("shutil").rmtree, d, True)
-        return d
 
 
 if __name__ == "__main__":

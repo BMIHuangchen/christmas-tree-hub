@@ -385,8 +385,8 @@ def main() -> int:
         print("[sync] 新增作品：%s" % "、".join(delta["added"]))
     if delta["removed"]:
         print("[sync] 来源站已移除：%s" % "、".join(delta["removed"]))
-    print("[sync] 可搬运(MIT/Apache) %d 棵 · 仅跟踪 %d 棵 · 手势 %d · 照片 %d · 样式 %d"
-          % (summary["vendorable"], summary["trackOnly"], summary["gestures"], summary["photos"], summary["styling"]))
+    print("[sync] 许可分类：MIT/Apache %d 棵 · 其它 %d 棵（作品代码统一备份在私有仓库 christmas-tree-hub-backup）"
+          % (summary["vendorable"], summary["trackOnly"]))
     print("[sync] 已写出 site/data/trees.json 与 site/data.js（%s）" % synced_at)
     return 0
 

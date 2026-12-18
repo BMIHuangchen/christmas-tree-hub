@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""交付前自检：目录完整、封面存在、链接合法、搬运代码的许可证合规。"""
+"""交付前自检：目录完整、封面存在、链接合法、公开仓库不存放任何作品代码。"""
 from __future__ import annotations
 
 import json
@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 CATALOG = SITE / "data" / "trees.json"
 DATA_JS = SITE / "data.js"
-ALLOW_VENDOR = {"mit", "apache-2.0"}
 
 errors: list[str] = []
 checks = 0
@@ -29,7 +28,7 @@ def fail(msg: str) -> None:
 
 
 def main() -> int:
-    print("[check] 检查站点与专区")
+    print("[check] 检查站点")
     for rel in ("index.html", "style.css", "app.js", "data.js", "data/trees.json"):
         if (SITE / rel).is_file() and (SITE / rel).stat().st_size > 0:
             ok("存在 site/" + rel)
@@ -83,26 +82,12 @@ def main() -> int:
             print("  ! 提示：%s（%s）尚未识别到 GitHub 仓库" % (tree.get("name"), tree.get("author")))
     ok("字段与链接抽查通过（%d 棵）" % len(trees))
 
-    projects_dir = ROOT / "projects"
-    if projects_dir.is_dir():
-        for proj in sorted(p for p in projects_dir.iterdir() if p.is_dir() and not p.name.startswith(".")):
-            marker = proj / "UPSTREAM.json"
-            if not marker.is_file():
-                fail("projects/%s 缺少 UPSTREAM.json" % proj.name)
-                continue
-            meta = json.loads(marker.read_text("utf-8"))
-            lic = (meta.get("license") or "").strip()
-            matched = [t for t in trees if (t.get("repo") or "").replace("/", "__") == proj.name]
-            if not matched:
-                fail("projects/%s 不在目录中" % proj.name)
-            if lic.lower() not in ALLOW_VENDOR:
-                fail("projects/%s 许可证不在白名单（%s），不允许搬运" % (proj.name, lic))
-            elif matched and (matched[0].get("upstream") or {}).get("sha") != meta.get("sha"):
-                fail("projects/%s 快照 commit 与目录不一致（%s != %s）" % (
-                    proj.name, meta.get("sha"), (matched[0].get("upstream") or {}).get("sha")))
-            else:
-                ok("projects/%s 快照合规（%s，%s）" % (proj.name, lic, (meta.get("sha") or "")[:7]))
-    ok("专区代码目录检查完成")
+    # 公开仓库只放站点与目录，不放作品代码；代码快照统一在私有备份仓库 christmas-tree-hub-backup
+    forbidden = [p.name for p in (ROOT / "projects", ROOT / "zone") if p.exists()]
+    if forbidden:
+        fail("公开仓库不应包含代码/专区目录：%s（代码只放私有备份仓库）" % "、".join(forbidden))
+    else:
+        ok("公开仓库不含作品代码目录（代码只在私有备份仓库）")
 
     if errors:
         print("[check] 失败 %d 项" % len(errors))
