@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#050d1d" />
+  <meta name="description" content="圣诞树合集：持续收录网络上的互动圣诞树作品，手机、电脑、车机浏览器都能打开，每天自动同步更新。" />
+  <title>圣诞树合集 · 互动圣诞树持续收录</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308142a'/%3E%3Cpath d='M32 8 18 26h6L14 40h7L12 52h40L43 40h7L40 26h6z' fill='%23ffd27a'/%3E%3Crect x='29' y='50' width='6' height='8' rx='2' fill='%23b98a4a'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="hero">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 7.2 9h2.4L6 14.2h2.8L5 19.5h14l-3.8-5.3H18L14.4 9h2.4L12 2.5Z" />
+            <path d="M12 19.5v2.2" />
+          </svg>
+        </span>
+        <span class="brand-name">CHRISTMAS TREE HUB</span>
+      </div>
+      <h1>圣诞树合集</h1>
+      <p class="lede">把散落在网络上的互动圣诞树收进一个页面。手机、电脑、车机浏览器都能打开；来源站有新收录，这里自动跟着更新；自己家的作品也能加进来。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#grid">浏览作品
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg>
+        </a>
+        <a class="btn ghost" id="zoneLink" href="https://github.com/BMIHuangchen/christmas-tree-hub" target="_blank" rel="noopener">GitHub 专区</a>
+      </div>
+      <dl class="stats" id="stats" aria-label="收录概况"></dl>
+    </header>
+
+    <section class="panel" aria-label="筛选与排序">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="搜名称、作者或特性，如：手势 / 照片 / 极光" aria-label="搜索作品" autocomplete="off" />
+        </label>
+        <div class="seg" id="sort" role="group" aria-label="排序方式">
+          <button type="button" data-sort="default" class="on">推荐</button>
+          <button type="button" data-sort="hot">最热</button>
+          <button type="button" data-sort="new">最新收录</button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="按特性筛选">
+        <button type="button" data-filter="all" class="on">全部</button>
+        <button type="button" data-filter="gestures">手势互动</button>
+        <button type="button" data-filter="photos">照片装饰</button>
+        <button type="button" data-filter="styling">可调样式</button>
+      </div>
+    </section>
+
+    <main id="grid" class="grid" aria-live="polite"></main>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title">没有匹配的作品</p>
+      <p class="empty-sub">换个关键词，或点「全部」重置筛选。</p>
+    </div>
+
+    <footer class="footer">
+      <p>本站只收录作品名称、封面与链接，<strong>代码版权归各作者所有</strong>；只有标注 MIT / Apache-2.0 许可的仓库才会在 GitHub 专区保存代码快照，其余仅跟踪链接。</p>
+      <p>数据自动同步 · 来源：<a href="https://tree.carlive.xin/" target="_blank" rel="noopener">圣诞树大王 tree.carlive.xin</a> · 代码专区：<a id="zoneLinkFoot" href="https://github.com/BMIHuangchen/christmas-tree-hub" target="_blank" rel="noopener">GitHub</a> · 详细说明见仓库 README</p>
+      <p class="synced" id="synced"></p>
+    </footer>
+  </div>
+  <noscript><p style="text-align:center;color:#93a7c4;padding:0 20px 40px">这个页面需要开启 JavaScript 才能显示作品列表。</p></noscript>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

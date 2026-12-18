@@ -1,0 +1,49 @@
+{
+  "_note": "key 是 tree.carlive.xin 上的 名称|作者。repo 缺省时 sync_catalog.py 会按作者 GitHub 号自动匹配；demo 显式写 null 表示只显示源码按钮。",
+  "repos": {
+    "极光圣诞树|wdaaaa": {
+      "repo": "wdaaaa/aurora-noel",
+      "demo": null
+    },
+    "浪漫粒子圣诞树|Carlos-fhy": {
+      "repo": "Carlos-fhy/romantic-particle-christmas-tree",
+      "demo": "https://carlos-fhy.github.io/romantic-particle-christmas-tree/"
+    },
+    "鎏金相册圣诞树|Timo8848": {
+      "repo": "Timo8848/gesture-Christmas_tree-3d_with_photo",
+      "demo": "https://timo8848.github.io/gesture-Christmas_tree-3d_with_photo/"
+    },
+    "幻境粒子工坊|2766792840": {
+      "repo": "2766792840/christmas-tree-gesture",
+      "demo": "https://2766792840.github.io/christmas-tree-gesture/"
+    },
+    "冬日来信|SteinaGate": {
+      "repo": "SteinaGate/dear-you",
+      "demo": null
+    },
+    "星云与书信|kunkun-778": {
+      "repo": "kunkun-778/digital-christmas-tree",
+      "demo": null
+    },
+    "糖果手势圣诞树|fundbay": {
+      "repo": "fundbay/christmas-tree",
+      "demo": "https://fundbay.github.io/christmas-tree/"
+    },
+    "星雪回忆树|catwithtudou": {
+      "repo": "catwithtudou/christmas-tree",
+      "demo": "https://vercel.zhengyua.cn/christmas_tree.html"
+    },
+    "星河粒子圣诞树|zwxll": {
+      "repo": "zwxll/galaxy-christmas-tree",
+      "demo": "https://zwxll.github.io/galaxy-christmas-tree/"
+    },
+    "璀璨圣诞树|nobody-r": {
+      "repo": "nobody-r/christmas-tree",
+      "demo": "https://nobody-r.github.io/christmas-tree/"
+    },
+    "圣诞生日奇境|wdaaaa": {
+      "repo": "wdaaaa/christmas-birthday-wonderland",
+      "demo": null
+    }
+  }
+}

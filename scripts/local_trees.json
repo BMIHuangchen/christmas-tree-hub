@@ -1,0 +1,4 @@
+{
+  "_note": "「自己家」的作品加在这里。推送到 GitHub 后 Action 会自动同步；也可以本地跑 python3 scripts/sync_catalog.py。字段：name（必填）、author、repo（owner/repo）、demo、coverUrl、clicks、features{gestures,photos,styling}。",
+  "trees": []
+}

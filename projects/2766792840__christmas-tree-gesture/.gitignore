@@ -1,0 +1,15 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log
+
+# 本地临时产物
+*.ps1.bak
+*.tmp
+node_modules/
+app/dist/
+app/test-results/
+app/playwright-report/

@@ -1,0 +1,77 @@
+name: 同步与发布
+
+on:
+  schedule:
+    - cron: "0 22 * * *" # 每天北京时间 06:00（UTC 22:00）
+  workflow_dispatch: # 也可以在 Actions 页面手动点「Run workflow」
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/sync-and-deploy.yml"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sync-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 同步目录（tree.carlive.xin + GitHub）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_catalog.py
+
+      - name: 同步专区代码快照
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/sync_zone.py
+
+      - name: 自检
+        run: python scripts/check_site.py
+
+      - name: 有变化才提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site zone projects scripts
+          if git diff --cached --quiet; then
+            echo "没有变化，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore(sync): 自动同步目录与专区代码 $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+
+      - name: 打包站点
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: 发布到 GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
