@@ -16,7 +16,7 @@
 
 - 作者（wdaaaa、zwxll 等）的仓库永远归作者；本仓库只是收录目录与链接。
 - 私有备份仓库每天北京时间 06:20 自动跑：**上游更新 → 覆盖成新版（旧版在 git 历史里能翻回）；上游删库 / 清空 → 保留最后一次快照，绝不跟着删**；状态看该仓库 `MANIFEST.json`（`reachable` / `snapshot` / `inSource`）。
-- 本地 `backup-zone/` 是私有归档仓库的工作副本（已在本仓库 `.gitignore` 里忽略，别混着提交）。
+- 本机不再常驻保存归档副本（2026-12-19 已清理 `backup-zone/`，省 282MB）；每日自动同步全在 GitHub 云端 Actions，**不经过本机**；需要本地查看时按需克隆：`git clone git@github.com:BMIHuangchen/christmas-tree-archive.git`。
 - 命名规则：**`-hub` = 公开门面（只站+目录+链接），`-archive` = 私有归档（全部原始内容）**；完整规范见 `reports/合集与归档仓库规范.md`。
 
 ## 这个仓库和普通 fork 的区别

@@ -4,7 +4,7 @@
 
 1. 复刻并持续同步 `https://tree.carlive.xin/`（圣诞树大王）的互动圣诞树目录，做成自己的静态站 `site/`（公开仓库）；
 2. **公开仓库不放任何作品源码**：只放站点 + 目录（名称/封面/作者/仓库链接/演示地址/许可证元数据）；
-3. 作品代码快照统一在**私有备份仓库** `christmas-tree-archive`（本地工作副本 `backup-zone/`，独立 git 仓库，已在本仓库 `.gitignore` 忽略）；
+3. 作品代码快照统一在**私有归档仓库** `christmas-tree-archive`（私有；本机不常驻副本，需要时再 clone）；
 4. 「自己家」的作品通过 `scripts/local_trees.json` 加入站点。
 
 ## 目录职责
@@ -13,9 +13,9 @@
 - `scripts/sync_catalog.py`：拉来源站 `/api/entry` + GitHub API（星数/许可证/默认分支/最新提交）+ 本地作品 → 写 `site/data/trees.json`、`site/data.js`，下载封面到 `site/covers/`。来源站失败时**保留旧数据并退出 1**，不许覆盖成空目录。
 - `scripts/check_site.py`：交付自检（JSON/封面/链接；并检查公开仓库根目录下**不得出现 `projects/` 或 `zone/`**）。
 - `scripts/catalog_override.json`：`名称|作者` → 仓库/演示地址的人工映射；新作品没命中时按作者 GitHub 仓库关键词自动匹配，匹配不到就只显示作者主页。
-- `tests/test_sync.py`：纯函数单测（仅目录逻辑；快照/备份逻辑在 backup-zone）。
-- `.github/workflows/sync-and-deploy.yml`：每日 06:00（北京时间）+ 手动触发：单测 → 同步目录 → 自检 → 有变化才 commit → 部署 Pages。**没有代码同步步骤**。
-- `backup-zone/`（私有备份仓库工作副本，不随公开仓库提交）：`backup.py` 把全部 11 个仓库拉到 `projects/`，`MANIFEST.json` 总账，每日 06:20 Action；删库保留旧快照、清空拒绝覆盖。
+- `tests/test_sync.py`：纯函数单测（仅目录逻辑；备份逻辑在私有归档仓库的 `backup.py`）。
+- `.github/workflows/sync-and-deploy.yml`：每日 06:00（北京时间）+ 手动触发：单测 → 同步目录 → 自检 → 有变化才 commit → 部署 Pages。**没有代码同步步骤**；全在 GitHub 云端运行，不经过本机。
+- 私有归档仓库 `christmas-tree-archive`（**不在本工作区常驻**，2026-12-19 已清理本机 `backup-zone/`）：`backup.py` 把全部 11 个仓库拉到 `projects/`，`MANIFEST.json` 总账，每日 06:20 Action；删库保留旧快照、清空拒绝覆盖。本机要看时再 `git clone git@github.com:BMIHuangchen/christmas-tree-archive.git`。
 - `reports/`：调研与方案说明（含 2026-12-19 07:05 结构变更说明）。
 
 ## 硬规则
@@ -37,6 +37,6 @@ python3 -m unittest discover -s tests -v
 python3 scripts/sync_catalog.py
 python3 scripts/check_site.py
 cd site && python3 -m http.server 8080
-# 私有备份（独立仓库工作副本）：
-cd ../backup-zone && python3 backup.py
+# 需要本地查看归档代码时再按需拉（平时不常驻）：
+# git clone git@github.com:BMIHuangchen/christmas-tree-archive.git
 ```
