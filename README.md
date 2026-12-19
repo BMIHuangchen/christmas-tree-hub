@@ -1,4 +1,4 @@
-# 圣诞树合集 · 静态站（公开）
+# 圣诞树合集 · 公开站点（christmas-tree-hub）
 
 把网络上收集的互动圣诞树作品聚到一个页面：**别人的站更新什么，这里跟着更新；自己家的作品也能加进来。**
 
@@ -12,11 +12,12 @@
 | 仓库 | 可见性 | 放什么 | 用途 |
 |---|---|---|---|
 | `christmas-tree-hub`（本仓库） | 公开（所有人可看） | 站点（`site/`）+ 目录数据（11 棵的名称/封面/作者/仓库链接/演示地址）+ 同步脚本 | 对外展示、别人访问 |
-| [`christmas-tree-hub-backup`](https://github.com/BMIHuangchen/christmas-tree-hub-backup) | **私有（只有你能看）** | **全部 11 个作品的完整代码快照** + `MANIFEST.json` 总账 | 个人留档，防作者删库 |
+| [`christmas-tree-archive`](https://github.com/BMIHuangchen/christmas-tree-archive) | **私有（只有你能看）** | **全部 11 个作品的完整代码快照** + `MANIFEST.json` 总账 | 个人留档，防作者删库 |
 
 - 作者（wdaaaa、zwxll 等）的仓库永远归作者；本仓库只是收录目录与链接。
 - 私有备份仓库每天北京时间 06:20 自动跑：**上游更新 → 覆盖成新版（旧版在 git 历史里能翻回）；上游删库 / 清空 → 保留最后一次快照，绝不跟着删**；状态看该仓库 `MANIFEST.json`（`reachable` / `snapshot` / `inSource`）。
-- 本地 `backup-zone/` 是私有备份仓库的工作副本（已在本仓库 `.gitignore` 里忽略，别混着提交）。
+- 本地 `backup-zone/` 是私有归档仓库的工作副本（已在本仓库 `.gitignore` 里忽略，别混着提交）。
+- 命名规则：**`-hub` = 公开门面（只站+目录+链接），`-archive` = 私有归档（全部原始内容）**；完整规范见 `reports/合集与归档仓库规范.md`。
 
 ## 这个仓库和普通 fork 的区别
 

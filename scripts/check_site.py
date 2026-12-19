@@ -82,7 +82,7 @@ def main() -> int:
             print("  ! 提示：%s（%s）尚未识别到 GitHub 仓库" % (tree.get("name"), tree.get("author")))
     ok("字段与链接抽查通过（%d 棵）" % len(trees))
 
-    # 公开仓库只放站点与目录，不放作品代码；代码快照统一在私有备份仓库 christmas-tree-hub-backup
+    # 公开仓库只放站点与目录，不放作品代码；代码快照统一在私有备份仓库 christmas-tree-archive
     forbidden = [p.name for p in (ROOT / "projects", ROOT / "zone") if p.exists()]
     if forbidden:
         fail("公开仓库不应包含代码/专区目录：%s（代码只放私有备份仓库）" % "、".join(forbidden))

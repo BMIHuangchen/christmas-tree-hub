@@ -4,7 +4,7 @@
 
 1. 复刻并持续同步 `https://tree.carlive.xin/`（圣诞树大王）的互动圣诞树目录，做成自己的静态站 `site/`（公开仓库）；
 2. **公开仓库不放任何作品源码**：只放站点 + 目录（名称/封面/作者/仓库链接/演示地址/许可证元数据）；
-3. 作品代码快照统一在**私有备份仓库** `christmas-tree-hub-backup`（本地工作副本 `backup-zone/`，独立 git 仓库，已在本仓库 `.gitignore` 忽略）；
+3. 作品代码快照统一在**私有备份仓库** `christmas-tree-archive`（本地工作副本 `backup-zone/`，独立 git 仓库，已在本仓库 `.gitignore` 忽略）；
 4. 「自己家」的作品通过 `scripts/local_trees.json` 加入站点。
 
 ## 目录职责
@@ -20,7 +20,8 @@
 
 ## 硬规则
 
-- 公开仓库版本里**严禁**出现 `projects/`、`zone/`、任何作品源码文件；搬运脚本只存在于私有备份仓库侧。
+- 命名规则：`<主题>-hub` = 公开门面（只放站+目录+链接），`<主题>-archive` = 私有归档（全部源码/原文，只增不改）；完整规范见 `reports/合集与归档仓库规范.md`。
+- 公开仓库版本里**严禁**出现 `projects/`、`zone/`、任何作品源码文件；搬运脚本只存在于私有归档仓库侧。
 - 不改 `scripts/sync_catalog.py` 的来源接口语义：只读公开 `/api/entry`，不碰其 `/api/click`（需要站点登记）。
 - 不把 `.workbuddy/` 提交进仓库（已在 `.gitignore`）。
 - 改完脚本必须跑：`python3 -m unittest discover -s tests -v && python3 scripts/check_site.py`。
