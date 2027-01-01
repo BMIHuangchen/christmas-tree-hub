@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-31T10:06:51+08:00",
+  "syncedAt": "2027-01-01T10:22:34+08:00",
   "source": {
     "name": "圣诞树大王",
     "url": "https://tree.carlive.xin/",
@@ -11,10 +11,10 @@
     "gestures": 7,
     "photos": 8,
     "styling": 8,
-    "clicks": 4402,
+    "clicks": 4434,
     "vendorable": 4,
     "trackOnly": 8,
-    "syncedAt": "2026-12-31T10:06:51+08:00"
+    "syncedAt": "2027-01-01T10:22:34+08:00"
   },
   "trees": [
     {
@@ -26,7 +26,7 @@
       "repoUrl": "https://github.com/scsunchen/particle-xmas-tree",
       "demoUrl": null,
       "cover": "covers/tree-14.webp",
-      "clicks": 740,
+      "clicks": 746,
       "features": {
         "gestures": false,
         "photos": false,
@@ -53,14 +53,14 @@
       "repoUrl": "https://github.com/zwxll/galaxy-christmas-tree",
       "demoUrl": "https://zwxll.github.io/galaxy-christmas-tree/",
       "cover": "covers/tree-9.webp",
-      "clicks": 849,
+      "clicks": 857,
       "features": {
         "gestures": true,
         "photos": true,
         "styling": true
       },
       "license": "NONE",
-      "stars": 96,
+      "stars": 97,
       "syncMode": "track",
       "upstream": {
         "branch": "main",
@@ -80,7 +80,7 @@
       "repoUrl": "https://github.com/Hwescon/particle-christmas-tree",
       "demoUrl": "https://hwescon.github.io/particle-christmas-tree/",
       "cover": "covers/tree-12.webp",
-      "clicks": 367,
+      "clicks": 371,
       "features": {
         "gestures": false,
         "photos": false,
@@ -107,7 +107,7 @@
       "repoUrl": "https://github.com/wdaaaa/aurora-noel",
       "demoUrl": "https://aurora-noel.pages.dev",
       "cover": "covers/tree-1.webp",
-      "clicks": 693,
+      "clicks": 698,
       "features": {
         "gestures": true,
         "photos": true,
@@ -134,7 +134,7 @@
       "repoUrl": "https://github.com/Acrelate/ChristmasWonderland",
       "demoUrl": "https://acrelate.github.io/ChristmasWonderland/",
       "cover": "covers/tree-13.webp",
-      "clicks": 214,
+      "clicks": 215,
       "features": {
         "gestures": false,
         "photos": false,
@@ -188,7 +188,7 @@
       "repoUrl": "https://github.com/SteinaGate/dear-you",
       "demoUrl": "https://www.bilibili.com/toy/ODVlZ13grtV5rQkb/index.html",
       "cover": "covers/tree-5.webp",
-      "clicks": 340,
+      "clicks": 344,
       "features": {
         "gestures": false,
         "photos": true,
@@ -215,7 +215,7 @@
       "repoUrl": "https://github.com/Carlos-fhy/romantic-particle-christmas-tree",
       "demoUrl": "https://carlos-fhy.github.io/romantic-particle-christmas-tree/",
       "cover": "covers/tree-2.webp",
-      "clicks": 190,
+      "clicks": 191,
       "features": {
         "gestures": false,
         "photos": false,
@@ -269,7 +269,7 @@
       "repoUrl": "https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo",
       "demoUrl": "https://timo8848.github.io/gesture-Christmas_tree-3d_with_photo/",
       "cover": "covers/tree-3.webp",
-      "clicks": 157,
+      "clicks": 158,
       "features": {
         "gestures": true,
         "photos": true,
@@ -323,7 +323,7 @@
       "repoUrl": "https://github.com/nobody-r/christmas-tree",
       "demoUrl": "https://nobody-r.github.io/christmas-tree/",
       "cover": "covers/tree-10.webp",
-      "clicks": 294,
+      "clicks": 296,
       "features": {
         "gestures": true,
         "photos": true,
